@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Message 💜</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+
+  /* 🌌 FIXED CINEMATIC BACKGROUND */
+  background: radial-gradient(circle at top, #1a0b2e 0%, #0b0614 45%, #000 100%);
+
+  font-family:sans-serif;
+  color:white;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+}
+
+/* ✨ subtle background glow layer */
+body::before{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  background: radial-gradient(circle at center, rgba(120,80,255,0.08), transparent 60%);
+  pointer-events:none;
+}
+
+/* 💙 POKCHU (SOFT + ELEGANT) */
+#skyName{
+  width:100%;
+  text-align:center;
+  margin-top:20px;
+
+  font-size:44px;
+  font-weight:800;
+
+  color:#7fd3ff;
+
+  text-shadow:
+    0 0 8px #4db8ff,
+    0 0 18px #4db8ff,
+    0 0 35px #7fd3ff,
+    0 0 60px #b3e6ff;
+
+  animation:pulse 3s ease-in-out infinite;
+  letter-spacing:2px;
+}
+
+@keyframes pulse{
+  0%,100%{transform:scale(1);filter:brightness(1);}
+  50%{transform:scale(1.04);filter:brightness(1.25);}
+}
+
+/* 💌 MESSAGE */
+#text{
+  margin-top:70px;
+  max-width:80%;
+  font-size:18px;
+  line-height:1.9;
+  color:#e6d6ff;
+  text-align:center;
+}
+
+/* 💜 BUTTON */
+#next{
+  margin-top:30px;
+  padding:12px 20px;
+  border:none;
+  border-radius:20px;
+  background:#a64dff;
+  color:white;
+  cursor:pointer;
+  display:none;
+}
+
+/* 🌸 PETALS */
+.petal{
+  position:absolute;
+  top:-50px;
+  font-size:16px;
+  opacity:0.5;
+  animation:fall linear infinite;
+  pointer-events:none;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh);
+    opacity:0;
+  }
+}
+
+/* ✨ STARS */
+.star{
+  position:absolute;
+  width:3px;
+  height:3px;
+  background:white;
+  border-radius:50%;
+  box-shadow:0 0 8px #fff,0 0 12px #b388ff;
+  animation:float linear infinite;
+  pointer-events:none;
+}
+
+@keyframes float{
+  from{transform:translateY(0);opacity:0.8;}
+  to{transform:translateY(110vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="skyName">💙 POKCHU 💙</div>
+
+<div id="text"></div>
+
+<button id="next" onclick="window.location.href='final.html'">
+continue 💜
+</button>
+
+<script>
+/* 🌸 PETALS */
+for(let i=0;i<18;i++){
+  let p=document.createElement("div");
+  p.className="petal";
+  p.innerHTML="🌸";
+
+  p.style.left=Math.random()*100+"vw";
+  p.style.fontSize=(12+Math.random()*14)+"px";
+  p.style.animationDuration=(5+Math.random()*5)+"s";
+  p.style.animationDelay=Math.random()*5+"s";
+
+  document.body.appendChild(p);
+}
+
+/* ✨ STARS */
+for(let i=0;i<30;i++){
+  let s=document.createElement("div");
+  s.className="star";
+
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+
+  let size=2+Math.random()*3;
+  s.style.width=size+"px";
+  s.style.height=size+"px";
+
+  s.style.animationDuration=(4+Math.random()*6)+"s";
+  s.style.animationDelay=Math.random()*5+"s";
+
+  document.body.appendChild(s);
+}
+
+/* 💌 TYPEWRITER (SMOOTH + CLEAN) */
+let msg = `First thing i wanna tell you is - I LOVE YOU ❤️
+
+You came like a soft light into my darkest night
+When everything felt wrong, you made me feel right
+A soul so pure, you became my guiding light
+No words can explain your beauty and magic you bring
+It feels like heaven hidden in yours everything
+You are beautiful more than stars in the sky
+Like a soft blue lily in the morning light
+Pure and calm, exactly like a dream that feels so right
+
+Now you are my everything
+     Pokchey 
+`;
+
+let i = 0;
+let box = document.getElementById("text");
+
+function type(){
+  if(i < msg.length){
+
+    box.innerHTML += (msg[i] === "\n") ? "<br>" : msg[i];
+    i++;
+
+    setTimeout(type, 50);
+  } else {
+    document.getElementById("next").style.display = "inline-block";
+  }
+}
+
+type();
+</script>
+
+</body>
+</html>

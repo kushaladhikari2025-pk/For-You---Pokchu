@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Tulip 🌷</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+
+  background:radial-gradient(circle,#2a0a0f,#000);
+  font-family:sans-serif;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+
+  text-align:center;
+  color:white;
+}
+
+/* 💙 POKCHU (RESTORED IDENTITY) */
+#skyName{
+  position:fixed;
+  top:20px;
+  width:100%;
+  text-align:center;
+
+  font-size:42px;
+  font-weight:bold;
+  color:#4da6ff;
+
+  text-shadow:
+    0 0 10px #1a75ff,
+    0 0 25px #1a75ff,
+    0 0 50px #3399ff,
+    0 0 80px #66b3ff;
+
+  animation:glow 2.5s ease-in-out infinite;
+  z-index:5;
+}
+
+@keyframes glow{
+  0%,100%{transform:scale(1);filter:brightness(1);}
+  50%{transform:scale(1.05);filter:brightness(1.4);}
+}
+
+/* 🌷 MAIN TEXT */
+h2{
+  position:absolute;
+  top:120px;
+  max-width:80%;
+  line-height:1.8;
+  color:#ffd6dc;
+  z-index:2;
+}
+
+/* ❤️ BUTTON */
+#btn{
+  position:absolute;
+  left:50%;
+  top:60%;
+  transform:translate(-50%,-50%);
+
+  padding:14px 24px;
+  border:none;
+  border-radius:25px;
+
+  background:#ff3b5c;
+  color:white;
+  font-size:16px;
+
+  cursor:pointer;
+  z-index:10;
+
+  box-shadow:0 0 15px #ff1a4d;
+}
+
+/* ❤️ RED STARS */
+.red-star{
+  position:absolute;
+  width:3px;
+  height:3px;
+  background:#ff4d6d;
+  border-radius:50%;
+  box-shadow:0 0 8px #ff1a4d,0 0 14px #ff4d6d;
+  opacity:0.7;
+  animation:float linear infinite;
+  pointer-events:none;
+}
+
+@keyframes float{
+  from{transform:translateY(0);opacity:0.8;}
+  to{transform:translateY(110vh);opacity:0;}
+}
+
+/* 🌸 PETALS */
+.petal{
+  position:absolute;
+  top:-50px;
+  font-size:16px;
+  opacity:0.5;
+  animation:fall linear infinite;
+  pointer-events:none;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="skyName">❤️ POKCHU ❤️</div>
+
+<h2>
+🌷 I wanna tell you something...<br><br><br>
+CLICK HERE TO REVEAL THE SECRET<br>
+👇
+</h2>
+
+<button id="btn">~click me~</button>
+
+<script>
+/* ❤️ RED STARS */
+for(let i=0;i<30;i++){
+  let s=document.createElement("div");
+  s.className="red-star";
+
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+
+  let size=2+Math.random()*3;
+  s.style.width=size+"px";
+  s.style.height=size+"px";
+
+  s.style.animationDuration=(4+Math.random()*6)+"s";
+  s.style.animationDelay=Math.random()*5+"s";
+
+  document.body.appendChild(s);
+}
+
+/* 🌸 PETALS */
+for(let i=0;i<15;i++){
+  let p=document.createElement("div");
+  p.className="petal";
+  p.innerHTML="🌸";
+
+  p.style.left=Math.random()*100+"vw";
+  p.style.fontSize=(12+Math.random()*14)+"px";
+  p.style.animationDuration=(5+Math.random()*5)+"s";
+  p.style.animationDelay=Math.random()*5+"s";
+
+  document.body.appendChild(p);
+}
+
+/* 🎯 CLICK GAME (STABLE) */
+let btn=document.getElementById("btn");
+let clicks=0;
+
+function moveBtn(){
+  let x=Math.random()*70+15;
+  let y=Math.random()*55+25;
+
+  btn.style.left=x+"vw";
+  btn.style.top=y+"vh";
+  btn.style.transform="none";
+}
+
+btn.addEventListener("click",()=>{
+
+  clicks++;
+
+  if(clicks < 10){
+    moveBtn();
+  } else {
+    btn.innerText="Finally Me";
+
+    btn.style.left="50%";
+    btn.style.top="70%";
+    btn.style.transform="translate(-50%,-50%)";
+
+    btn.onclick=()=>{
+      window.location.href="message.html";
+    };
+  }
+});
+</script>
+
+</body>
+</html>

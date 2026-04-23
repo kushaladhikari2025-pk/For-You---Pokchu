@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Love Film 💜</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  font-family:sans-serif;
+  background:#12081f;
+  color:white;
+}
+
+/* 🌌 SCENE SYSTEM */
+.scene{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+
+  opacity:0;
+  pointer-events:none;
+  transition:2s ease;
+}
+
+.scene.active{
+  opacity:1;
+  pointer-events:auto;
+}
+
+/* 💙 POKCHU */
+#skyName{
+  font-size:46px;
+  color:#c7b3ff;
+  text-shadow:0 0 20px #a64dff;
+  animation:glow 2.5s infinite;
+}
+
+@keyframes glow{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.05);}
+}
+
+/* 🌷 BUTTON */
+button{
+  margin-top:20px;
+  padding:12px 20px;
+  border:none;
+  border-radius:20px;
+  background:#4da6ff;
+  color:white;
+  cursor:pointer;
+}
+
+/* 🌸 PARTICLES */
+.particle{
+  position:absolute;
+  width:3px;
+  height:3px;
+  background:white;
+  border-radius:50%;
+  box-shadow:0 0 6px rgba(255,255,255,0.6);
+  animation:floatUp linear infinite;
+  pointer-events:none;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(0);}
+  to{transform:translateY(110vh);}
+}
+
+/* 🌹 BOUQUET */
+#bouquet{
+  display:flex;
+  gap:5px;
+  font-size:30px;
+  opacity:0;
+  transform:scale(0);
+  transition:2s;
+}
+
+#bouquet.show{
+  opacity:1;
+  transform:scale(1);
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🌌 SCENES -->
+
+<div class="scene active" id="scene1">
+  <div id="skyName">POKCHU 💙</div>
+  <p>Welcome to our story...</p>
+  <button onclick="nextScene()">start</button>
+</div>
+
+<div class="scene" id="scene2">
+  <h2>🌷 I know you loved tulips…</h2>
+  <p>but now it's something better</p>
+  <button onclick="nextScene()">continue</button>
+</div>
+
+<div class="scene" id="scene3">
+  <h2>💌 A message for you</h2>
+  <p id="typeText"></p>
+  <button id="toFinal" onclick="nextScene()" style="display:none;">continue</button>
+</div>
+
+<div class="scene" id="scene4">
+  <h2>💜 I love you Pokchu</h2>
+
+  <div id="bouquet">
+    🌸 🌸 🌸 🌸 🌸
+  </div>
+
+  <p>yours always</p>
+</div>
+
+<script>
+/* 🌌 PARTICLES */
+for(let i=0;i<30;i++){
+  let p=document.createElement("div");
+  p.className="particle";
+
+  p.style.left=Math.random()*100+"vw";
+  p.style.top=Math.random()*100+"vh";
+
+  let size=2+Math.random()*2;
+  p.style.width=size+"px";
+  p.style.height=size+"px";
+
+  p.style.animationDuration=(5+Math.random()*6)+"s";
+
+  document.body.appendChild(p);
+}
+
+/* 🎬 SCENE CONTROL */
+let scenes=document.querySelectorAll(".scene");
+let index=0;
+
+function nextScene(){
+  scenes[index].classList.remove("active");
+  index++;
+  if(index < scenes.length){
+    scenes[index].classList.add("active");
+  }
+
+  if(index===2) startTyping();
+  if(index===3) showBouquet();
+}
+
+/* 💌 TYPEWRITER */
+let msg = `
+You are not just someone I met,
+you are someone my heart quietly chose.
+
+In every silence, you feel like home.
+In every distance, you still feel close.
+
+Pokchu... you are my calm.
+`;
+
+let i=0;
+function startTyping(){
+  let box=document.getElementById("typeText");
+
+  function type(){
+    if(i < msg.length){
+      box.innerHTML += msg[i] === "\n" ? "<br>" : msg[i];
+      i++;
+      setTimeout(type,60);
+    } else {
+      document.getElementById("toFinal").style.display="inline-block";
+    }
+  }
+  type();
+}
+
+/* 💐 BOUQUET */
+function showBouquet(){
+  document.getElementById("bouquet").classList.add("show");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Final 💜</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+
+  /* 🌌 CINEMATIC GLOW BACKGROUND (RESTORED DEPTH) */
+  background:
+    radial-gradient(circle at top, #2a1450 0%, #12081f 55%, #05020a 100%);
+
+  font-family:sans-serif;
+  color:white;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+/* ✨ BACKGROUND GLOW LAYERS */
+body::before{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(160,100,255,0.12), transparent 60%),
+    radial-gradient(circle at 70% 70%, rgba(90,180,255,0.07), transparent 55%);
+  pointer-events:none;
+}
+
+/* 💙 POKCHU (BALANCED + MATCHED) */
+#skyName{
+  width:100%;
+  text-align:center;
+  margin-top:20px;
+
+  font-size:42px;
+  font-weight:800;
+
+  color:#c7b8ff;
+
+  text-shadow:
+    0 0 6px rgba(199,184,255,0.6),
+    0 0 14px rgba(160,150,255,0.5),
+    0 0 28px rgba(140,120,255,0.35),
+    0 0 50px rgba(120,100,255,0.25);
+
+  animation:pulse 3s ease-in-out infinite;
+  letter-spacing:2px;
+}
+
+@keyframes pulse{
+  0%,100%{transform:scale(1);filter:brightness(1);}
+  50%{transform:scale(1.03);filter:brightness(1.15);}
+}
+
+/* 💌 MESSAGE */
+h1{
+  margin-top:35px;
+  font-size:18px;
+  text-align:center;
+  max-width:80%;
+  line-height:1.8;
+  color:#e6d6ff;
+}
+
+/* 💐 BOUQUET */
+#bouquet{
+  position:relative;
+  width:320px;
+  height:260px;
+  margin-top:40px;
+}
+
+/* 🌸 LILIES (RESTORED BRIGHTNESS) */
+.lily{
+  position:absolute;
+  font-size:32px;
+  opacity:0;
+  transform:scale(0);
+  transition:1.2s ease;
+  filter:drop-shadow(0 0 12px rgba(170,100,255,0.8));
+}
+
+.lily.show{
+  opacity:1;
+  transform:scale(1);
+}
+
+/* ✨ STARS (SUBTLE BUT VISIBLE) */
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:rgba(255,255,255,0.85);
+  border-radius:50%;
+  box-shadow:0 0 6px rgba(255,255,255,0.6);
+  animation:float linear infinite;
+  pointer-events:none;
+}
+
+@keyframes float{
+  from{transform:translateY(0);opacity:0.85;}
+  to{transform:translateY(110vh);opacity:0;}
+}
+
+/* 💌 FINAL MESSAGE */
+#msg{
+  margin-top:20px;
+  max-width:80%;
+  text-align:center;
+  line-height:1.8;
+  color:#d9c2ff;
+  opacity:0;
+  transition:2s;
+}
+</style>
+</head>
+
+<body>
+
+<div id="skyName">💜 POKCHU 💜</div>
+
+<h1>
+I love you pokchu, No matter what 💜<br>
+I can't wait for the day to meet you<br>
+For now, I love you more than anything
+</h1>
+
+<div id="bouquet"></div>
+
+<div id="msg">
+-Yours<br>
+Kusu
+</div>
+
+<script>
+/* ✨ STARS */
+for(let i=0;i<28;i++){
+  let s=document.createElement("div");
+  s.className="star";
+
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+
+  let size=1+Math.random()*2;
+  s.style.width=size+"px";
+  s.style.height=size+"px";
+
+  s.style.animationDuration=(5+Math.random()*6)+"s";
+  s.style.animationDelay=Math.random()*5+"s";
+
+  document.body.appendChild(s);
+}
+
+/* 💐 BOUQUET BLOOM */
+const bouquet=document.getElementById("bouquet");
+
+const positions=[
+{x:140,y:20},
+{x:110,y:50},{x:170,y:50},
+{x:80,y:90},{x:140,y:90},{x:200,y:90},
+{x:110,y:140},{x:170,y:140}
+];
+
+positions.forEach((p,i)=>{
+  let l=document.createElement("div");
+  l.className="lily";
+  l.innerHTML="🌸";
+
+  l.style.left=p.x+"px";
+  l.style.top=p.y+"px";
+
+  bouquet.appendChild(l);
+
+  setTimeout(()=>{
+    l.classList.add("show");
+  }, i*350);
+});
+
+/* 💌 MESSAGE REVEAL */
+setTimeout(()=>{
+  document.getElementById("msg").style.opacity=1;
+},5000);
+</script>
+
+</body>
+</html>

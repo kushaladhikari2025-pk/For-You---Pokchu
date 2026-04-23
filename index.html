@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="petals"></div>
+<div id="skyName">💜 POKCHU 💜</div>
+
+<div style="text-align:center;margin-top:180px;">
+<h2>🌸 Welcome Pokchu</h2>
+
+<input id="u" placeholder="              username       "><br><br>
+<input id="p" placeholder="              password       "><br><br>
+
+<button onclick="check()">🗝️Login🗝️</button>
+
+<p id="err" style="color:pink;"></p>
+</div>
+
+<script src="effects.js"></script>
+<script>initEffects();
+
+/* ✅ SAFE LOGIN FUNCTION */
+function check(){
+
+  const user = document.getElementById("u").value.trim();
+  const pass = document.getElementById("p").value.trim();
+
+  if(user === "pokchu" && pass === "iloveyou"){
+
+    document.body.style.transition = "1s";
+    document.body.style.opacity = "0";
+
+    setTimeout(()=>{
+      window.location.href = "tulip.html";
+    }, 800);
+
+  } else {
+    document.getElementById("err").innerText = "wrong 💔 try again";
+  }
+}
+</script>
+
+</body>
+</html>

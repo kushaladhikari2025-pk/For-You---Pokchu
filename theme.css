@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Tulip 💙</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  background:#12081f;
+  font-family:sans-serif;
+  position:relative;
+}
+
+/* 💙 POKCHU SKY */
+#skyName{
+  position:fixed;
+  top:25px;
+  width:100%;
+  text-align:center;
+  font-size:44px;
+
+  color:#4da6ff;
+  text-shadow:
+    0 0 10px #1a75ff,
+    0 0 25px #1a75ff,
+    0 0 50px #3399ff;
+
+  animation:blueGlow 2.5s ease-in-out infinite;
+}
+
+@keyframes blueGlow{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.05);}
+}
+
+/* 🌷 TEXT */
+h2{
+  position:absolute;
+  top:120px;
+  width:100%;
+  text-align:center;
+  color:#d6eaff;
+  line-height:1.6;
+}
+
+/* 💙 BUTTON */
+#btn{
+  position:absolute;
+  left:50%;
+  top:60%;
+  transform:translate(-50%,-50%);
+  padding:15px 25px;
+  border:none;
+  border-radius:25px;
+  background:#4da6ff;
+  color:white;
+  cursor:pointer;
+  z-index:10;
+}
+
+/* 🌹 RED STARS */
+.red-star{
+  position:absolute;
+  width:3px;
+  height:3px;
+  background:#ff4d6d;
+  border-radius:50%;
+  box-shadow:0 0 8px #ff1a4d, 0 0 14px #ff4d6d;
+  opacity:0.7;
+  animation:redFloat linear infinite;
+  pointer-events:none;
+}
+
+@keyframes redFloat{
+  from{
+    transform:translateY(0);
+    opacity:0.8;
+  }
+  to{
+    transform:translateY(110vh);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="skyName">POKCHU 💙</div>
+
+<h2>
+🌷 I know you loved tulips…<br>
+but now it’s something better 💙
+</h2>
+
+<button id="btn">click me 💙</button>
+
+<script>
+/* 🌹 RED STARS BACKGROUND */
+for(let i=0;i<35;i++){
+  let s=document.createElement("div");
+  s.className="red-star";
+
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+
+  let size=2+Math.random()*3;
+  s.style.width=size+"px";
+  s.style.height=size+"px";
+
+  s.style.animationDuration=(4+Math.random()*6)+"s";
+  s.style.animationDelay=Math.random()*5+"s";
+
+  document.body.appendChild(s);
+}
+
+/* 🎯 10 CLICK GAME (STABLE) */
+let btn=document.getElementById("btn");
+let clicks=0;
+
+function moveBtn(){
+  let x=Math.random()*70+10;
+  let y=Math.random()*60+20;
+
+  btn.style.left=x+"vw";
+  btn.style.top=y+"vh";
+  btn.style.transform="none";
+}
+
+btn.addEventListener("click",()=>{
+
+  clicks++;
+
+  if(clicks < 10){
+    moveBtn();
+  } else {
+
+    btn.innerText="continue 💙";
+
+    btn.style.left="50%";
+    btn.style.top="70%";
+    btn.style.transform="translate(-50%,-50%)";
+
+    btn.onclick=()=>{
+      window.location.href="message.html";
+    };
+  }
+});
+</script>
+
+</body>
+</html>
